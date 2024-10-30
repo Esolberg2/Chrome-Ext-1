@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Toolbar</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.0/dist/sketchy/bootstrap.min.css"
+    />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #333; /* Match the toolbar background color */
+        color: white; /* Match text color */
+        height: 50px; /* Match the height of the toolbar */
+      }
+      #toolbarContent {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 1rem;
+        height: 50px;
+        width: 100vw; /* Full width of the viewport */
+      }
+      label {
+        font-size: 18px; /* Customize label font size */
+        color: #f8f9fa; /* Customize label color */
+      }
+    </style>
+  </head>
+  <body>
+    <div id="toolbarContent">
+      <label>Search By Travel Time</label>
+      <input
+        type="text"
+        class="form-control me-2"
+        placeholder="Search here..."
+        style="width: 200px; max-width: 30%"
+      />
+      <button id="closeToolbarButton" class="btn btn-danger btn-sm">
+        Close
+      </button>
+    </div>
+    <script>
+      // Close button functionality
+      document
+        .getElementById("closeToolbarButton")
+        .addEventListener("click", () => {
+          window.parent.document.getElementById("customToolbarFrame").remove();
+        });
+    </script>
+  </body>
+</html>
