@@ -6,50 +6,96 @@
     <title>Toolbar</title>
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.0/dist/sketchy/bootstrap.min.css"
+      href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.0/dist/cerulean/bootstrap.min.css"
     />
-    <style>
-      body {
-        margin: 0;
-        padding: 0;
-        background-color: #333; /* Match the toolbar background color */
-        color: white; /* Match text color */
-        height: 50px; /* Match the height of the toolbar */
-      }
-      #toolbarContent {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 1rem;
-        height: 50px;
-        width: 100vw; /* Full width of the viewport */
-      }
-      label {
-        font-size: 18px; /* Customize label font size */
-        color: #f8f9fa; /* Customize label color */
-      }
-    </style>
   </head>
-  <body>
-    <div id="toolbarContent">
-      <label>Search By Travel Time</label>
-      <input
-        type="text"
-        class="form-control me-2"
-        placeholder="Search here..."
-        style="width: 200px; max-width: 30%"
-      />
-      <button id="closeToolbarButton" class="btn btn-danger btn-sm">
-        Close
-      </button>
+  <body style="margin: 0; padding: 0; background-color: #333; color: white">
+    <div
+      id="toolbarContent"
+      style="padding: 1rem; max-width: 100%; width: 100%"
+    >
+      <h3 class="text-white text-center">Search By Travel Time</h3>
+      <form>
+        <div
+          class="d-flex"
+          style="
+            display: flex;
+            align-items: stretch;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: space-evenly;
+          "
+        >
+          <!-- Destination -->
+          <div
+            class="d-flex flex-column"
+            style="display: flex; flex-direction: column"
+          >
+            <label for="destination" class="col-form-label text-white"
+              >Destination</label
+            >
+            <input
+              type="text"
+              class="form-control form-control-sm"
+              id="destination"
+              placeholder="Enter your destination"
+              style="width: 200px"
+            />
+          </div>
+
+          <!-- Travel Time -->
+          <div
+            class="d-flex flex-column"
+            style="display: flex; flex-direction: column"
+          >
+            <label for="travelTime" class="col-form-label text-white"
+              >Travel Time (minutes)</label
+            >
+            <select
+              class="form-select form-control-sm"
+              id="travelTime"
+              style="width: 200px"
+            >
+              <option value="5">5 minutes</option>
+              <option value="10">10 minutes</option>
+              <option value="15">15 minutes</option>
+              <option value="30">30 minutes</option>
+              <option value="60">1 hour</option>
+              <option value="120">2 hours</option>
+              <option value="180">3 hours</option>
+            </select>
+          </div>
+
+          <!-- Arrival Time -->
+          <div
+            class="d-flex flex-column"
+            style="display: flex; flex-direction: column"
+          >
+            <label for="arrivalTime" class="col-form-label text-white"
+              >Arrival Time</label
+            >
+            <input
+              type="time"
+              class="form-control form-control-sm"
+              id="arrivalTime"
+              step="900"
+              style="width: 200px"
+            />
+          </div>
+
+          <!-- Search Button -->
+          <div
+            style="
+              flex: 0 0 auto;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <button type="submit" class="btn btn-primary">Search</button>
+          </div>
+        </div>
+      </form>
     </div>
-    <script>
-      // Close button functionality
-      document
-        .getElementById("closeToolbarButton")
-        .addEventListener("click", () => {
-          window.parent.document.getElementById("customToolbarFrame").remove();
-        });
-    </script>
   </body>
 </html>

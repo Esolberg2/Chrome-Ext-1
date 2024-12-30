@@ -3,19 +3,12 @@
   "name": "Toolbar Chrome Extension",
   "version": "1.0",
   "description": "A Chrome extension that adds a custom toolbar using an iframe.",
-  "permissions": ["activeTab"],
+  "permissions": ["activeTab", "scripting"],
   "background": {
     "service_worker": "background.js"
   },
-  "action": {
-    "default_popup": "popup.html"
-  },
-  "content_scripts": [
-    {
-      "matches": ["<all_urls>"],
-      "js": ["toolbar.js"]
-    }
-  ],
+  "action": {},
+
   "web_accessible_resources": [
     {
       "resources": ["toolbar.html"],

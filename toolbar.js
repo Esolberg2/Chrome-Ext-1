@@ -1,61 +1,53 @@
-// // Inject toolbar HTML and CSS into the page
-// function injectToolbar() {
-//   // Check if toolbar is already injected
-//   if (!document.getElementById("customToolbar")) {
-//     // Create toolbar container
-//     const toolbar = document.createElement("div");
-//     toolbar.id = "customToolbar";
-
-//     // Toolbar content with input and button
-//     toolbar.innerHTML = `
-//         <div id="toolbarContent" class="d-flex align-items-center justify-content-between px-3" style="width: 100vw; background-color: #333; color: white; height: 50px;">
-//           <input type="text" class="form-control me-2" placeholder="Search here..." style="width: 200px; max-width: 30%;">
-//           <button id="closeToolbarButton" class="btn btn-danger btn-sm">Close</button>
-//         </div>
-//       `;
-
-//     // Append the toolbar to the body
-//     document.body.prepend(toolbar);
-
-//     // Inject CSS to ensure toolbar is styled correctly
-//     const style = document.createElement("style");
-//     style.innerHTML = `
-//         #customToolbar {
-//           position: fixed;
-//           top: 0;
-//           left: 0;
-//           z-index: 10000;
-//           box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3);
-//         }
-//       `;
-//     document.head.appendChild(style);
-
-//     // Close button functionality
-//     document
-//       .getElementById("closeToolbarButton")
-//       .addEventListener("click", () => {
-//         toolbar.remove();
-//       });
-//   }
-// }
-
-// Inject toolbar HTML into the page
 function injectToolbar() {
-  // Check if toolbar iframe is already injected
-  if (!document.getElementById("customToolbarFrame")) {
-    // Create iframe container for the toolbar
-    const iframe = document.createElement("iframe");
-    iframe.id = "customToolbarFrame";
-    iframe.style =
-      "width: 100vw; height: 50px; position: fixed; top: 0; left: 0; z-index: 10000; border: none;";
+  // Check if toolbar is already injected
+  if (!document.getElementById("customToolbar")) {
+    // Create toolbar container
+    const toolbar = document.createElement("div");
+    toolbar.id = "customToolbar";
+    toolbar.style = "background: gray; width: 100%;"; // Optional: set a width
 
-    // Load the toolbar HTML from the extension
-    iframe.src = chrome.runtime.getURL("toolbar.html");
+    // Fetch the toolbar HTML content from toolbar.html
+    fetch(chrome.runtime.getURL("toolbar.html"))
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(
+            `Failed to load toolbar.html: ${response.statusText}`
+          );
+        }
+        return response.text();
+      })
+      .then((html) => {
+        // Inject the HTML content into the toolbar
+        toolbar.innerHTML = html;
 
-    // Append the iframe to the body
-    document.body.prepend(iframe);
+        // Append the toolbar to the body
+        document.body.insertBefore(toolbar, document.body.firstChild); // Insert at the top
+
+        // Inject inline CSS to ensure toolbar is styled correctly
+        const style = document.createElement("style");
+        style.innerHTML = `
+          #customToolbar {
+            background: gray; /* Example background */
+            width: 100%; /* Full width */
+            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3); /* Optional styling */
+            padding: 1rem; /* Optional padding */
+          }
+        `;
+        document.head.appendChild(style);
+
+        // Add event listener to the close button in the injected HTML
+        const closeButton = toolbar.querySelector("#closeToolbarButton");
+        if (closeButton) {
+          closeButton.addEventListener("click", () => {
+            toolbar.remove(); // Remove the toolbar from the DOM
+          });
+        }
+      })
+      .catch((error) => {
+        console.error("Error loading toolbar:", error);
+      });
   }
 }
 
-// Run the toolbar injection when the page loads
+// Run the toolbar injection function
 injectToolbar();
