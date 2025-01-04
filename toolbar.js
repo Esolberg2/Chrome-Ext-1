@@ -1,10 +1,17 @@
 function injectToolbar() {
-  // Check if toolbar is already injected
+  // Check if the toolbar is already injected
   if (!document.getElementById("customToolbar")) {
-    // Create toolbar container
-    const toolbar = document.createElement("div");
-    toolbar.id = "customToolbar";
-    toolbar.style = "background: gray; width: 100%;"; // Optional: set a width
+    // Create a container for the shadow DOM
+    const toolbarContainer = document.createElement("div");
+    toolbarContainer.id = "customToolbar";
+    toolbarContainer.style =
+      "width: 100%; position: fixed; top: 0; left: 0; z-index: 10000;";
+
+    // Create a shadow root
+    const shadowRoot = toolbarContainer.attachShadow({ mode: "open" });
+
+    // Append the toolbar container to the body
+    document.body.insertBefore(toolbarContainer, document.body.firstChild);
 
     // Fetch the toolbar HTML content from toolbar.html
     fetch(chrome.runtime.getURL("toolbar.html"))
@@ -17,29 +24,41 @@ function injectToolbar() {
         return response.text();
       })
       .then((html) => {
-        // Inject the HTML content into the toolbar
-        toolbar.innerHTML = html;
+        // Create a wrapper div for the content
+        const toolbarContent = document.createElement("div");
+        toolbarContent.innerHTML = html;
 
-        // Append the toolbar to the body
-        document.body.insertBefore(toolbar, document.body.firstChild); // Insert at the top
+        // Append the toolbar content to the shadow DOM
+        shadowRoot.appendChild(toolbarContent);
 
-        // Inject inline CSS to ensure toolbar is styled correctly
+        // Inject the Bootswatch styles into the shadow DOM
+        // const styleLink = document.createElement("link");
+        // styleLink.rel = "stylesheet";
+        // styleLink.href =
+        //   "https://cdn.jsdelivr.net/npm/bootswatch@5.3.0/dist/cerulean/bootstrap.min.css";
+        // shadowRoot.appendChild(styleLink);
+
+        // Inject additional custom styles
         const style = document.createElement("style");
-        style.innerHTML = `
-          #customToolbar {
-            background: gray; /* Example background */
-            width: 100%; /* Full width */
-            box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.3); /* Optional styling */
-            padding: 1rem; /* Optional padding */
+        style.textContent = `
+          /* Custom toolbar styles */
+          :host {
+            display: block;
+            width: 100%;
+            background: #337ab7;
+            color: white;
+          }
+          #toolbarContent {
+            padding: 1rem;
           }
         `;
-        document.head.appendChild(style);
+        shadowRoot.appendChild(style);
 
         // Add event listener to the close button in the injected HTML
-        const closeButton = toolbar.querySelector("#closeToolbarButton");
+        const closeButton = toolbarContent.querySelector("#closeToolbarButton");
         if (closeButton) {
           closeButton.addEventListener("click", () => {
-            toolbar.remove(); // Remove the toolbar from the DOM
+            toolbarContainer.remove(); // Remove the toolbar from the DOM
           });
         }
       })

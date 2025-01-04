@@ -4,17 +4,46 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Toolbar</title>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.0/dist/cerulean/bootstrap.min.css"
-    />
   </head>
-  <body style="margin: 0; padding: 0; background-color: #333; color: white">
+  <body
+    style="
+      margin: 0;
+      padding: 0;
+      background-color: #337ab7;
+      color: white;
+      position: relative;
+      font-family: Arial, sans-serif;
+    "
+  >
     <div
       id="toolbarContent"
-      style="padding: 1rem; max-width: 100%; width: 100%"
+      style="
+        padding: 1rem;
+        max-width: 100%;
+        width: 100%;
+        box-sizing: border-box;
+      "
     >
-      <h3 class="text-white text-center">Search By Travel Time</h3>
+      <button
+        id="closeToolbarButton"
+        style="
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          background: green;
+          border: none;
+          color: white;
+          padding: 0.5rem 1rem;
+          cursor: pointer;
+          border-radius: 4px;
+          font-size: 1rem;
+        "
+      >
+        Close
+      </button>
+      <h3 style="text-align: center; margin: 0; color: white">
+        Search By Travel Time
+      </h3>
       <form>
         <div
           class="d-flex"
@@ -29,32 +58,62 @@
           <!-- Destination -->
           <div
             class="d-flex flex-column"
-            style="display: flex; flex-direction: column"
+            style="
+              display: flex;
+              flex-direction: column;
+              width: 200px;
+              margin-bottom: 1rem;
+            "
           >
-            <label for="destination" class="col-form-label text-white"
+            <label
+              for="destination"
+              style="color: white; margin-bottom: 0.5rem; font-size: 1rem"
               >Destination</label
             >
             <input
               type="text"
-              class="form-control form-control-sm"
               id="destination"
               placeholder="Enter your destination"
-              style="width: 200px"
+              style="
+                padding: 0.375rem 0.75rem;
+                font-size: 1rem;
+                line-height: 1.5;
+                color: #555;
+                background-color: white;
+                border: 1px solid #ccc;
+                border-radius: 0.25rem;
+                width: 100%;
+              "
             />
           </div>
 
           <!-- Travel Time -->
           <div
             class="d-flex flex-column"
-            style="display: flex; flex-direction: column"
+            style="
+              display: flex;
+              flex-direction: column;
+              width: 200px;
+              margin-bottom: 1rem;
+            "
           >
-            <label for="travelTime" class="col-form-label text-white"
+            <label
+              for="travelTime"
+              style="color: white; margin-bottom: 0.5rem; font-size: 1rem"
               >Travel Time (minutes)</label
             >
             <select
-              class="form-select form-control-sm"
               id="travelTime"
-              style="width: 200px"
+              style="
+                padding: 0.375rem 0.75rem;
+                font-size: 1rem;
+                line-height: 1.5;
+                color: #555;
+                background-color: white;
+                border: 1px solid #ccc;
+                border-radius: 0.25rem;
+                width: 100%;
+              "
             >
               <option value="5">5 minutes</option>
               <option value="10">10 minutes</option>
@@ -69,17 +128,32 @@
           <!-- Arrival Time -->
           <div
             class="d-flex flex-column"
-            style="display: flex; flex-direction: column"
+            style="
+              display: flex;
+              flex-direction: column;
+              width: 200px;
+              margin-bottom: 1rem;
+            "
           >
-            <label for="arrivalTime" class="col-form-label text-white"
+            <label
+              for="arrivalTime"
+              style="color: white; margin-bottom: 0.5rem; font-size: 1rem"
               >Arrival Time</label
             >
             <input
               type="time"
-              class="form-control form-control-sm"
               id="arrivalTime"
               step="900"
-              style="width: 200px"
+              style="
+                padding: 0.375rem 0.75rem;
+                font-size: 1rem;
+                line-height: 1.5;
+                color: #555;
+                background-color: white;
+                border: 1px solid #ccc;
+                border-radius: 0.25rem;
+                width: 100%;
+              "
             />
           </div>
 
@@ -92,7 +166,20 @@
               justify-content: center;
             "
           >
-            <button type="submit" class="btn btn-primary">Search</button>
+            <button
+              type="submit"
+              style="
+                background-color: #0275d8;
+                color: white;
+                border: none;
+                padding: 0.5rem 1rem;
+                border-radius: 4px;
+                font-size: 1rem;
+                cursor: pointer;
+              "
+            >
+              Search
+            </button>
           </div>
         </div>
       </form>
