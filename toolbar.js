@@ -31,13 +31,6 @@ function injectToolbar() {
         // Append the toolbar content to the shadow DOM
         shadowRoot.appendChild(toolbarContent);
 
-        // Inject the Bootswatch styles into the shadow DOM
-        // const styleLink = document.createElement("link");
-        // styleLink.rel = "stylesheet";
-        // styleLink.href =
-        //   "https://cdn.jsdelivr.net/npm/bootswatch@5.3.0/dist/cerulean/bootstrap.min.css";
-        // shadowRoot.appendChild(styleLink);
-
         // Inject additional custom styles
         const style = document.createElement("style");
         style.textContent = `
@@ -54,11 +47,18 @@ function injectToolbar() {
         `;
         shadowRoot.appendChild(style);
 
+        // Dynamically adjust the page content after the toolbar is rendered
+        adjustPageForToolbar(toolbarContainer);
+
         // Add event listener to the close button in the injected HTML
         const closeButton = toolbarContent.querySelector("#closeToolbarButton");
         if (closeButton) {
           closeButton.addEventListener("click", () => {
-            toolbarContainer.remove(); // Remove the toolbar from the DOM
+            // Remove toolbar
+            toolbarContainer.remove();
+
+            // Restore original layout
+            document.body.style.marginTop = "";
           });
         }
       })
@@ -66,6 +66,25 @@ function injectToolbar() {
         console.error("Error loading toolbar:", error);
       });
   }
+}
+
+// Adjust the webpage layout based on the toolbar's height
+function adjustPageForToolbar(toolbarContainer) {
+  // Wait for the toolbar to fully render
+  requestAnimationFrame(() => {
+    const toolbarHeight = toolbarContainer.offsetHeight;
+
+    if (toolbarHeight > 0) {
+      // Add margin to the body to move the content below the toolbar
+      document.body.style.marginTop = `${toolbarHeight}px`;
+      document.body.style.height = `calc(100vh - ${toolbarHeight}px)`;
+      document.documentElement.style.height = `calc(100vh - ${toolbarHeight}px)`;
+      document.body.style.overflow = "auto";
+    } else {
+      // Retry if the height is not yet available
+      setTimeout(() => adjustPageForToolbar(toolbarContainer), 50);
+    }
+  });
 }
 
 // Run the toolbar injection function
