@@ -48,7 +48,10 @@ function injectToolbar() {
   `;
   document.head.appendChild(style);
 
-  // Close button functionality
+  // button functionality
+  document
+    .getElementById("drawPolygonButton")
+    .addEventListener("click", drawPolygonOnMap);
   document
     .getElementById("closeToolbarButton")
     .addEventListener("click", () => {
@@ -56,5 +59,44 @@ function injectToolbar() {
     });
 }
 
+function drawPolygonOnMap() {
+  console.log("Attempting to draw polygon...");
+
+  if (
+    window._sharedMapInstanceCache &&
+    window._sharedMapInstanceCache.loadFinished
+  ) {
+    console.log("Google Maps instance found.");
+
+    const mapInstance = window._sharedMapInstanceCache.instances[0]; // First map instance
+    if (!mapInstance) {
+      console.error("No valid map instance detected.");
+      return;
+    }
+
+    const polygonCoords = [
+      { lat: 42.685668, lng: -72.19827 }, // Example area
+      { lat: 42.655814, lng: -71.431658 },
+      { lat: 42.635159, lng: -71.412343 },
+      { lat: 42.62, lng: -71.5 },
+      { lat: 42.685668, lng: -72.19827 }, // Closing the shape
+    ];
+
+    const polygon = new google.maps.Polygon({
+      paths: polygonCoords,
+      strokeColor: "#FF0000",
+      strokeOpacity: 0.8,
+      strokeWeight: 2,
+      fillColor: "#FF0000",
+      fillOpacity: 0.35,
+    });
+
+    polygon.setMap(mapInstance);
+    console.log("Polygon added to Zillow's map.");
+  } else {
+    console.warn("Google Maps is not yet fully loaded. Retrying...");
+    setTimeout(drawPolygonOnMap, 500); // Retry after 500ms
+  }
+}
 // Run the toolbar injection when the page loads
 injectToolbar();
