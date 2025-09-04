@@ -1,292 +1,288 @@
-// (function () {
-//   // Declare the originalStyles variable inside this scope
-//   let originalStyles = {};
-
-//   function injectToolbar() {
-//     // Check if the toolbar is already injected
-//     if (!document.getElementById("customToolbar")) {
-//       // Save the original styles of the page
-//       saveOriginalStyles();
-
-//       // Create a container for the shadow DOM
-//       const toolbarContainer = document.createElement("div");
-//       toolbarContainer.id = "customToolbar";
-//       toolbarContainer.style =
-//         "width: 100%; position: fixed; top: 0; left: 0; z-index: 10000;";
-
-//       // Create a shadow root
-//       const shadowRoot = toolbarContainer.attachShadow({ mode: "open" });
-
-//       // Append the toolbar container to the body
-//       document.body.insertBefore(toolbarContainer, document.body.firstChild);
-
-//       // Fetch the toolbar HTML content from toolbar.html
-//       fetch(chrome.runtime.getURL("toolbar.html"))
-//         .then((response) => {
-//           if (!response.ok) {
-//             throw new Error(
-//               `Failed to load toolbar.html: ${response.statusText}`
-//             );
-//           }
-//           return response.text();
-//         })
-//         .then((html) => {
-//           // Create a wrapper div for the content
-//           const toolbarContent = document.createElement("div");
-//           toolbarContent.innerHTML = html;
-
-//           // Append the toolbar content to the shadow DOM
-//           shadowRoot.appendChild(toolbarContent);
-
-//           // Inject additional custom styles
-//           const style = document.createElement("style");
-//           style.textContent = `
-//             /* Custom toolbar styles */
-//             :host {
-//               display: block;
-//               width: 100%;
-//               background: #337ab7;
-//               color: white;
-//             }
-//             #toolbarContent {
-//               padding: 1rem;
-//             }
-//           `;
-//           shadowRoot.appendChild(style);
-
-//           // Dynamically adjust the page content after the toolbar is rendered
-//           adjustPageForToolbar(toolbarContainer);
-
-//           // Add event listener to the close button in the injected HTML
-//           const closeButton = toolbarContent.querySelector(
-//             "#closeToolbarButton"
-//           );
-//           if (closeButton) {
-//             closeButton.addEventListener("click", () => {
-//               // Remove the toolbar
-//               toolbarContainer.remove();
-
-//               // Restore the original layout
-//               restorePageLayout();
-//             });
-//           }
-
-//           // Add the draw polygon button click event listener
-//           drawPolygonButton.addEventListener("click", function () {
-//             // Trigger the function to add the polygon to the map
-//             injectPolygon(); // Assuming injectPolygon() is in your contentScript.js
-//           });
-//         })
-//         .catch((error) => {
-//           console.error("Error loading toolbar:", error);
-//         });
-//     }
-//   }
-
-//   // Adjust the webpage layout based on the toolbar's height
-//   function adjustPageForToolbar(toolbarContainer) {
-//     // Wait for the toolbar to fully render
-//     requestAnimationFrame(() => {
-//       const toolbarHeight = toolbarContainer.offsetHeight;
-
-//       if (toolbarHeight > 0) {
-//         // Add margin to the body to move the content below the toolbar
-//         document.body.style.marginTop = `${toolbarHeight}px`;
-//         document.body.style.height = `calc(100vh - ${toolbarHeight}px)`;
-//         document.documentElement.style.height = `calc(100vh - ${toolbarHeight}px)`;
-//         document.body.style.overflow = "auto";
-//       } else {
-//         // Retry if the height is not yet available
-//         setTimeout(() => adjustPageForToolbar(toolbarContainer), 50);
-//       }
-//     });
-//   }
-
-//   // Save the original styles of the page
-//   function saveOriginalStyles() {
-//     originalStyles = {
-//       marginTop: document.body.style.marginTop,
-//       height: document.body.style.height,
-//       overflow: document.body.style.overflow,
-//       htmlHeight: document.documentElement.style.height,
-//     };
-//   }
-
-//   // Restore the original layout when the toolbar is removed
-//   function restorePageLayout() {
-//     document.body.style.marginTop = originalStyles.marginTop || "";
-//     document.body.style.height = originalStyles.height || "";
-//     document.body.style.overflow = originalStyles.overflow || "";
-//     document.documentElement.style.height = originalStyles.htmlHeight || "";
-//   }
-
-//   // Run the toolbar injection function
-//   injectToolbar();
-// })();
-
 (function () {
-  // Declare the originalStyles variable inside this scope
+  // Store original page state
   let originalStyles = {};
+  let scrollPosition = 0;
+  let toolbarHeight = 0;
 
   function injectToolbar() {
-    // Check if the toolbar is already injected
-    if (!document.getElementById("customToolbar")) {
-      // Save the original styles of the page
-      saveOriginalStyles();
-
-      // Create a container for the shadow DOM
-      const toolbarContainer = document.createElement("div");
-      toolbarContainer.id = "customToolbar";
-      toolbarContainer.style =
-        "width: 100%; position: fixed; top: 0; left: 0; z-index: 10000;";
-
-      // Create a shadow root
-      const shadowRoot = toolbarContainer.attachShadow({ mode: "open" });
-
-      // Append the toolbar container to the body
-      document.body.insertBefore(toolbarContainer, document.body.firstChild);
-
-      // Fetch the toolbar HTML content from toolbar.html
-      fetch(chrome.runtime.getURL("toolbar.html"))
-        .then((response) => {
-          if (!response.ok) {
-            throw new Error(
-              `Failed to load toolbar.html: ${response.statusText}`
-            );
-          }
-          return response.text();
-        })
-        .then((html) => {
-          // Create a wrapper div for the content
-          const toolbarContent = document.createElement("div");
-          toolbarContent.innerHTML = html;
-
-          // Append the toolbar content to the shadow DOM
-          shadowRoot.appendChild(toolbarContent);
-
-          // Inject additional custom styles
-          const style = document.createElement("style");
-          style.textContent = `
-            /* Custom toolbar styles */
-            :host {
-              display: block;
-              width: 100%;
-              background: #337ab7;
-              color: white;
-            }
-            #toolbarContent {
-              padding: 1rem;
-            }
-          `;
-          shadowRoot.appendChild(style);
-
-          // Dynamically adjust the page content after the toolbar is rendered
-          adjustPageForToolbar(toolbarContainer);
-
-          // Add event listener to the close button in the injected HTML
-          const closeButton = toolbarContent.querySelector(
-            "#closeToolbarButton"
-          );
-          if (closeButton) {
-            closeButton.addEventListener("click", () => {
-              // Remove the toolbar
-              toolbarContainer.remove();
-
-              // Restore the original layout
-              restorePageLayout();
-            });
-          }
-
-          // Add the draw polygon button click event listener
-          const drawPolygonButton =
-            toolbarContent.querySelector("#drawPolygonButton");
-          drawPolygonButton.addEventListener("click", function () {
-            // Send a message to the parent window to access google.maps
-            window.postMessage({ type: "getGoogleMapInstance" }, "*");
-          });
-        })
-        .catch((error) => {
-          console.error("Error loading toolbar:", error);
-        });
+    // Check if toolbar already exists
+    if (document.getElementById("customToolbar")) {
+      console.log("Toolbar already injected");
+      return;
     }
+
+    // Save current scroll position and styles
+    scrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+    saveOriginalStyles();
+
+    // Create toolbar container with Shadow DOM
+    const toolbarContainer = document.createElement("div");
+    toolbarContainer.id = "customToolbar";
+    
+    // Use a wrapper approach that's less invasive
+    toolbarContainer.style.cssText = `
+      position: sticky;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      width: 100%;
+      height: auto;
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    `;
+
+    // Create shadow root for style isolation
+    const shadowRoot = toolbarContainer.attachShadow({ mode: "open" });
+
+    // Insert toolbar at the very beginning of body
+    if (document.body.firstChild) {
+      document.body.insertBefore(toolbarContainer, document.body.firstChild);
+    } else {
+      document.body.appendChild(toolbarContainer);
+    }
+
+    // Load toolbar HTML
+    fetch(chrome.runtime.getURL("toolbar.html"))
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Failed to load toolbar.html: ${response.statusText}`);
+        }
+        return response.text();
+      })
+      .then((html) => {
+        // Create wrapper for toolbar content
+        const wrapper = document.createElement("div");
+        wrapper.innerHTML = html;
+        
+        // Add Zillow-matching styles
+        const style = document.createElement("style");
+        style.textContent = `
+          :host {
+            display: block;
+            width: 100%;
+            font-family: "Open Sans", Gotham, gotham, Tahoma, Geneva, sans-serif;
+          }
+          
+          #toolbarContent {
+            background: linear-gradient(to bottom, #006AFF, #0058D6);
+            color: white;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+          }
+          
+          button {
+            font-family: inherit;
+            transition: all 0.2s ease;
+            border-radius: 8px;
+            font-weight: 500;
+          }
+          
+          button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+          }
+          
+          #closeToolbarButton {
+            background: #fff;
+            color: #006AFF;
+            border: 2px solid #006AFF;
+          }
+          
+          #closeToolbarButton:hover {
+            background: #f7f7f7;
+          }
+          
+          input, select {
+            transition: border-color 0.2s ease;
+          }
+          
+          input:focus, select:focus {
+            outline: none;
+            border-color: #006AFF;
+            box-shadow: 0 0 0 3px rgba(0, 106, 255, 0.1);
+          }
+        `;
+        
+        shadowRoot.appendChild(style);
+        shadowRoot.appendChild(wrapper);
+
+        // Setup event listeners after content is loaded
+        setupEventListeners(shadowRoot, toolbarContainer);
+        
+        // Adjust page with safer method
+        adjustPageSafely(toolbarContainer);
+      })
+      .catch((error) => {
+        console.error("Error loading toolbar:", error);
+        toolbarContainer.remove();
+      });
   }
 
-  // Adjust the webpage layout based on the toolbar's height
-  function adjustPageForToolbar(toolbarContainer) {
-    // Wait for the toolbar to fully render
+  function adjustPageSafely(toolbarContainer) {
+    // Use requestAnimationFrame for smoother adjustment
     requestAnimationFrame(() => {
-      const toolbarHeight = toolbarContainer.offsetHeight;
-
+      toolbarHeight = toolbarContainer.offsetHeight;
+      
       if (toolbarHeight > 0) {
-        // Add margin to the body to move the content below the toolbar
-        document.body.style.marginTop = `${toolbarHeight}px`;
-        document.body.style.height = `calc(100vh - ${toolbarHeight}px)`;
-        document.documentElement.style.height = `calc(100vh - ${toolbarHeight}px)`;
-        document.body.style.overflow = "auto";
+        // Create a spacer element instead of modifying body directly
+        const spacer = document.createElement("div");
+        spacer.id = "customToolbarSpacer";
+        spacer.style.cssText = `
+          height: ${toolbarHeight}px;
+          width: 100%;
+          pointer-events: none;
+          position: relative;
+          z-index: -1;
+        `;
+        
+        // Insert spacer after toolbar
+        toolbarContainer.insertAdjacentElement('afterend', spacer);
+        
+        // Maintain scroll position
+        window.scrollTo(0, scrollPosition + toolbarHeight);
+        
+        // Watch for Zillow's dynamic content changes
+        observePageChanges();
       } else {
-        // Retry if the height is not yet available
-        setTimeout(() => adjustPageForToolbar(toolbarContainer), 50);
+        // Retry if height not yet calculated
+        setTimeout(() => adjustPageSafely(toolbarContainer), 50);
       }
     });
   }
 
-  // Save the original styles of the page
+  function observePageChanges() {
+    // Monitor for Zillow's dynamic content updates
+    const observer = new MutationObserver((mutations) => {
+      // Check if Zillow's main content containers are being modified
+      const hasSignificantChange = mutations.some(mutation => {
+        const target = mutation.target;
+        return target.classList && (
+          target.classList.contains('search-page-container') ||
+          target.classList.contains('map-container') ||
+          target.classList.contains('list-container')
+        );
+      });
+      
+      if (hasSignificantChange) {
+        // Ensure our spacer is still in place
+        const spacer = document.getElementById('customToolbarSpacer');
+        const toolbar = document.getElementById('customToolbar');
+        if (toolbar && !spacer) {
+          adjustPageSafely(toolbar);
+        }
+      }
+    });
+    
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: false
+    });
+    
+    // Store observer reference for cleanup
+    window.customToolbarObserver = observer;
+  }
+
   function saveOriginalStyles() {
+    // Save minimal set of original styles
     originalStyles = {
-      marginTop: document.body.style.marginTop,
-      height: document.body.style.height,
-      overflow: document.body.style.overflow,
-      htmlHeight: document.documentElement.style.height,
+      bodyPaddingTop: document.body.style.paddingTop || '',
+      htmlScrollBehavior: document.documentElement.style.scrollBehavior || ''
     };
   }
 
-  // Restore the original layout when the toolbar is removed
   function restorePageLayout() {
-    document.body.style.marginTop = originalStyles.marginTop || "";
-    document.body.style.height = originalStyles.height || "";
-    document.body.style.overflow = originalStyles.overflow || "";
-    document.documentElement.style.height = originalStyles.htmlHeight || "";
-  }
-
-  // Listen for the message in the main page to get the map instance
-  window.addEventListener("message", function (event) {
-    if (event.data && event.data.type === "getGoogleMapInstance") {
-      // Check if the google object is available
-      if (typeof google !== "undefined" && google.maps) {
-        const map = window.google.maps._map; // Access the map instance
-        if (map) {
-          injectPolygon(map); // Call injectPolygon with the map instance
-        } else {
-          console.error("Map instance not found.");
-        }
-      } else {
-        console.error("Google Maps API is not available.");
-      }
+    // Remove spacer
+    const spacer = document.getElementById('customToolbarSpacer');
+    if (spacer) {
+      spacer.remove();
     }
-  });
-
-  // The function that adds the polygon to the map
-  function injectPolygon(map) {
-    // Create a polygon with predefined coordinates
-    const polygon = new google.maps.Polygon({
-      paths: [
-        { lat: 37.773, lng: -122.431 }, // Example coordinates
-        { lat: 37.774, lng: -122.43 },
-        { lat: 37.775, lng: -122.432 },
-        { lat: 37.776, lng: -122.433 },
-      ],
-      strokeColor: "#FF0000",
-      strokeOpacity: 0.8,
-      strokeWeight: 2,
-      fillColor: "#FF0000",
-      fillOpacity: 0.35,
-    });
-
-    // Set the polygon on the map
-    polygon.setMap(map);
-    console.log("Polygon added to map!");
+    
+    // Restore original styles
+    document.body.style.paddingTop = originalStyles.bodyPaddingTop;
+    document.documentElement.style.scrollBehavior = originalStyles.htmlScrollBehavior;
+    
+    // Adjust scroll position
+    if (scrollPosition > 0) {
+      window.scrollTo(0, Math.max(0, scrollPosition - toolbarHeight));
+    }
+    
+    // Clean up observer
+    if (window.customToolbarObserver) {
+      window.customToolbarObserver.disconnect();
+      delete window.customToolbarObserver;
+    }
   }
 
-  // Run the toolbar injection function
+  function setupEventListeners(shadowRoot, toolbarContainer) {
+    // Close button handler
+    const closeButton = shadowRoot.querySelector("#closeToolbarButton");
+    if (closeButton) {
+      closeButton.addEventListener("click", () => {
+        toolbarContainer.remove();
+        restorePageLayout();
+      });
+    }
+
+    // Draw polygon button handler
+    const drawButton = shadowRoot.querySelector("#drawPolygonButton");
+    if (drawButton) {
+      drawButton.addEventListener("click", () => {
+        // For now, just log - integration with Zillow maps needs more work
+        console.log("Draw polygon clicked - Zillow integration pending");
+        // TODO: Implement Zillow-specific region drawing
+        tryZillowIntegration();
+      });
+    }
+
+    // Search form handler
+    const searchForm = shadowRoot.querySelector("form");
+    if (searchForm) {
+      searchForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        handleTravelTimeSearch(shadowRoot);
+      });
+    }
+  }
+
+  function handleTravelTimeSearch(shadowRoot) {
+    const destination = shadowRoot.querySelector("#destination").value;
+    const travelTime = shadowRoot.querySelector("#travelTime").value;
+    const arrivalTime = shadowRoot.querySelector("#arrivalTime").value;
+    
+    if (!destination) {
+      alert("Please enter a destination");
+      return;
+    }
+    
+    console.log("Travel time search:", { destination, travelTime, arrivalTime });
+    // TODO: Implement actual travel time search
+    // This would integrate with mapping APIs and Zillow's search
+  }
+
+  function tryZillowIntegration() {
+    // Try to detect Zillow's map implementation
+    // Zillow uses different map providers on different pages
+    
+    // Check for Mapbox (used on some Zillow pages)
+    if (window.mapboxgl && document.querySelector('.mapboxgl-map')) {
+      console.log("Detected Mapbox implementation");
+      // TODO: Implement Mapbox polygon drawing
+      return;
+    }
+    
+    // Check for Google Maps (used on other Zillow pages)
+    if (window.google && window.google.maps) {
+      console.log("Detected Google Maps implementation");
+      // TODO: Implement Google Maps polygon drawing
+      return;
+    }
+    
+    console.warn("Could not detect map implementation");
+  }
+
+  // Initialize toolbar injection
   injectToolbar();
 })();

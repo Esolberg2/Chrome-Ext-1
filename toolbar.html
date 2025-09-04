@@ -1,205 +1,203 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Toolbar</title>
-  </head>
-  <body
-    style="
-      margin: 0;
-      padding: 0;
-      background-color: #337ab7;
-      color: white;
-      position: relative;
-      font-family: Arial, sans-serif;
-    "
-  >
-    <div
-      id="toolbarContent"
-      style="
-        padding: 1rem;
-        max-width: 100%;
-        width: 100%;
-        box-sizing: border-box;
-      "
-    >
-      <button
-        id="closeToolbarButton"
-        style="
-          position: absolute;
-          top: 10px;
-          right: 10px;
-          background: green;
-          border: none;
-          color: white;
-          padding: 0.5rem 1rem;
-          cursor: pointer;
-          border-radius: 4px;
-          font-size: 1rem;
-        "
-      >
-        Close
-      </button>
-      <h3 style="text-align: center; margin: 0; color: white">
-        Search By Travel Time
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Time Search Toolbar</title>
+</head>
+<body style="margin: 0; padding: 0;">
+  <div id="toolbarContent" style="
+    background: linear-gradient(to right, #006AFF, #0058D6);
+    color: white;
+    padding: 12px 20px;
+    font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  ">
+    <!-- Close button in top-right -->
+    <button id="closeToolbarButton" style="
+      position: absolute;
+      top: 12px;
+      right: 20px;
+      background: white;
+      color: #006AFF;
+      border: none;
+      padding: 6px 12px;
+      cursor: pointer;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    ">
+      ✕ Close
+    </button>
+
+    <!-- Main toolbar content -->
+    <div style="max-width: 1200px; margin: 0 auto;">
+      <h3 style="
+        margin: 0 0 12px 0;
+        font-size: 18px;
+        font-weight: 600;
+        color: white;
+      ">
+        🗺️ Search by Travel Time
       </h3>
-      <form>
-        <div
-          class="d-flex"
-          style="
-            display: flex;
-            align-items: stretch;
-            gap: 1rem;
-            flex-wrap: wrap;
-            justify-content: space-evenly;
-          "
-        >
-          <!-- Destination -->
-          <div
-            class="d-flex flex-column"
-            style="
-              display: flex;
-              flex-direction: column;
-              width: 200px;
-              margin-bottom: 1rem;
-            "
-          >
-            <label
-              for="destination"
-              style="color: white; margin-bottom: 0.5rem; font-size: 1rem"
-              >Destination</label
-            >
-            <input
-              type="text"
-              id="destination"
-              placeholder="Enter your destination"
-              style="
-                padding: 0.375rem 0.75rem;
-                font-size: 1rem;
-                line-height: 1.5;
-                color: #555;
-                background-color: white;
-                border: 1px solid #ccc;
-                border-radius: 0.25rem;
-                width: 100%;
-              "
-            />
+
+      <form style="margin: 0;">
+        <div style="
+          display: flex;
+          align-items: flex-end;
+          gap: 12px;
+          flex-wrap: wrap;
+        ">
+          <!-- Destination Input -->
+          <div style="flex: 1; min-width: 200px;">
+            <label for="destination" style="
+              display: block;
+              font-size: 12px;
+              font-weight: 500;
+              margin-bottom: 4px;
+              opacity: 0.95;
+            ">
+              Destination Address
+            </label>
+            <input type="text" id="destination" placeholder="e.g., 123 Main St, City" style="
+              width: 100%;
+              padding: 8px 12px;
+              font-size: 14px;
+              border: none;
+              border-radius: 4px;
+              background: white;
+              color: #2D3748;
+              box-sizing: border-box;
+            ">
           </div>
 
-          <!-- Travel Time -->
-          <div
-            class="d-flex flex-column"
-            style="
-              display: flex;
-              flex-direction: column;
-              width: 200px;
-              margin-bottom: 1rem;
-            "
-          >
-            <label
-              for="travelTime"
-              style="color: white; margin-bottom: 0.5rem; font-size: 1rem"
-              >Travel Time (minutes)</label
-            >
-            <select
-              id="travelTime"
-              style="
-                padding: 0.375rem 0.75rem;
-                font-size: 1rem;
-                line-height: 1.5;
-                color: #555;
-                background-color: white;
-                border: 1px solid #ccc;
-                border-radius: 0.25rem;
-                width: 100%;
-              "
-            >
-              <option value="5">5 minutes</option>
-              <option value="10">10 minutes</option>
+          <!-- Travel Time Select -->
+          <div style="min-width: 140px;">
+            <label for="travelTime" style="
+              display: block;
+              font-size: 12px;
+              font-weight: 500;
+              margin-bottom: 4px;
+              opacity: 0.95;
+            ">
+              Max Travel Time
+            </label>
+            <select id="travelTime" style="
+              width: 100%;
+              padding: 8px 12px;
+              font-size: 14px;
+              border: none;
+              border-radius: 4px;
+              background: white;
+              color: #2D3748;
+              cursor: pointer;
+              box-sizing: border-box;
+            ">
               <option value="15">15 minutes</option>
-              <option value="30">30 minutes</option>
+              <option value="30" selected>30 minutes</option>
+              <option value="45">45 minutes</option>
               <option value="60">1 hour</option>
+              <option value="90">1.5 hours</option>
               <option value="120">2 hours</option>
-              <option value="180">3 hours</option>
+            </select>
+          </div>
+
+          <!-- Transportation Mode -->
+          <div style="min-width: 120px;">
+            <label for="transportMode" style="
+              display: block;
+              font-size: 12px;
+              font-weight: 500;
+              margin-bottom: 4px;
+              opacity: 0.95;
+            ">
+              Travel Mode
+            </label>
+            <select id="transportMode" style="
+              width: 100%;
+              padding: 8px 12px;
+              font-size: 14px;
+              border: none;
+              border-radius: 4px;
+              background: white;
+              color: #2D3748;
+              cursor: pointer;
+              box-sizing: border-box;
+            ">
+              <option value="driving">🚗 Driving</option>
+              <option value="transit">🚆 Transit</option>
+              <option value="walking">🚶 Walking</option>
+              <option value="bicycling">🚴 Bicycling</option>
             </select>
           </div>
 
           <!-- Arrival Time -->
-          <div
-            class="d-flex flex-column"
-            style="
-              display: flex;
-              flex-direction: column;
-              width: 200px;
-              margin-bottom: 1rem;
-            "
-          >
-            <label
-              for="arrivalTime"
-              style="color: white; margin-bottom: 0.5rem; font-size: 1rem"
-              >Arrival Time</label
-            >
-            <input
-              type="time"
-              id="arrivalTime"
-              step="900"
-              style="
-                padding: 0.375rem 0.75rem;
-                font-size: 1rem;
-                line-height: 1.5;
-                color: #555;
-                background-color: white;
-                border: 1px solid #ccc;
-                border-radius: 0.25rem;
-                width: 100%;
-              "
-            />
+          <div style="min-width: 140px;">
+            <label for="arrivalTime" style="
+              display: block;
+              font-size: 12px;
+              font-weight: 500;
+              margin-bottom: 4px;
+              opacity: 0.95;
+            ">
+              Arrival Time
+            </label>
+            <input type="time" id="arrivalTime" value="09:00" step="900" style="
+              width: 100%;
+              padding: 8px 12px;
+              font-size: 14px;
+              border: none;
+              border-radius: 4px;
+              background: white;
+              color: #2D3748;
+              box-sizing: border-box;
+            ">
           </div>
 
           <!-- Search Button -->
-          <div
-            style="
-              flex: 0 0 auto;
-              display: flex;
-              align-items: center;
-              justify-content: center;
-            "
-          >
-            <button
-              type="submit"
-              style="
-                background-color: #0275d8;
-                color: white;
-                border: none;
-                padding: 0.5rem 1rem;
-                border-radius: 4px;
-                font-size: 1rem;
-                cursor: pointer;
-              "
-            >
-              Search
-            </button>
-          </div>
+          <button type="submit" style="
+            background: white;
+            color: #006AFF;
+            border: none;
+            padding: 8px 24px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            height: 36px;
+            transition: all 0.2s ease;
+          ">
+            Search Area
+          </button>
+
+          <!-- Draw Custom Area Button -->
+          <button type="button" id="drawPolygonButton" style="
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            height: 36px;
+            transition: all 0.2s ease;
+          ">
+            ✏️ Draw Custom Area
+          </button>
         </div>
       </form>
-      <!-- Draw Polygon Button -->
-      <div style="margin-top: 1rem; text-align: center">
-        <button
-          id="drawPolygonButton"
-          style="
-            background-color: #ff9900;
-            color: white;
-            border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
-            font-size: 1rem;
-            cursor: pointer;
-          "
-        >
-          Draw Polygon
-        </button>
+
+      <!-- Status/Help Text -->
+      <div style="
+        margin-top: 8px;
+        font-size: 12px;
+        opacity: 0.9;
+      ">
+        💡 Tip: Enter a work address to find homes within your commute range
       </div>
     </div>
-  </body>
+  </div>
+</body>
 </html>
